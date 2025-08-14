@@ -1,5 +1,6 @@
 package com.example.database_project;
 
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
@@ -21,6 +22,7 @@ public class MainActivity2 extends AppCompatActivity {
     private Button select;
     private Button delete1;
     private EditText view2;
+    private Button uptbtn;
     SQLiteDatabase db;
 
     @Override
@@ -32,6 +34,7 @@ public class MainActivity2 extends AppCompatActivity {
         select = findViewById(R.id.button2);
         delete1 = findViewById(R.id.button3);
         view2 = findViewById(R.id.name1);
+        uptbtn = findViewById(R.id.button6);
         db = openOrCreateDatabase("student_DB", MODE_PRIVATE,null);
         db.execSQL("CREATE TABLE IF NOT EXISTS students (SID INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT, Password TEXT, Email TEXT)");
         select.setOnClickListener(new View.OnClickListener() {
@@ -70,6 +73,14 @@ public class MainActivity2 extends AppCompatActivity {
                 String query = "DELETE FROM students where Name = '"+name+"' ";
                 db.execSQL(query);
 
+            }
+        });
+
+        uptbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity2.this, MainActivity3.class);
+                startActivity(intent);
             }
         });
 

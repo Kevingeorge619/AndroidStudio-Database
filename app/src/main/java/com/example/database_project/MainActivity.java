@@ -1,4 +1,3 @@
-
 package com.example.database_project;
 
 import android.content.Intent;
