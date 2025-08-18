@@ -24,6 +24,31 @@ public class MainActivity2 extends AppCompatActivity {
     private EditText view2;
     private Button uptbtn;
     SQLiteDatabase db;
+    private void refresh(){
+        StringBuilder result = new StringBuilder();
+        Cursor cursor  = db.rawQuery("select * from students", null);
+        if(cursor.getCount()==0){
+            view1.setText("No value present");
+            return;
+        }
+        while(cursor.moveToNext()){
+            int ID = cursor.getInt(0);
+            String Name = cursor.getString(2);
+            String Password = cursor.getString(3);
+            String Email = cursor.getString(1);
+
+            result.append("id:").append(ID);
+            result.append('\n');
+            result.append("Name:").append(Name);
+            result.append('\n');
+            result.append("Password:").append(Password);
+            result.append('\n');
+            result.append("Email:").append(Email);
+            result.append('\n');
+        }
+        cursor.close();
+        view1.setText(result.toString());
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,32 +62,11 @@ public class MainActivity2 extends AppCompatActivity {
         uptbtn = findViewById(R.id.button6);
         db = openOrCreateDatabase("student_DB", MODE_PRIVATE,null);
         db.execSQL("CREATE TABLE IF NOT EXISTS students (SID INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT, Password TEXT, Email TEXT)");
+        refresh();
         select.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                StringBuilder result = new StringBuilder();
-                Cursor cursor  = db.rawQuery("select * from students", null);
-                if(cursor.getCount()==0){
-                    view1.setText("No value present");
-                    return;
-                }
-                while(cursor.moveToNext()){
-                    int ID = cursor.getInt(0);
-                    String Name = cursor.getString(2);
-                    String Password = cursor.getString(3);
-                    String Email = cursor.getString(1);
-
-                    result.append("id:").append(ID);
-                    result.append('\n');
-                    result.append("Name:").append(Name);
-                    result.append('\n');
-                    result.append("Password:").append(Password);
-                    result.append('\n');
-                    result.append("Email:").append(Email);
-                    result.append('\n');
-                }
-                cursor.close();
-                view1.setText(result.toString());
+                refresh();
             }
         });
 
